@@ -1,0 +1,9 @@
+Comunicación: explicar brevemente a una audiencia académica cómo funciona el sistema Angel Jaasiel.
+
+Fuentes internas:
+- Código y estructura del proyecto local Angel Jaasiel.
+- Captura del panel administrador proporcionada por el usuario.
+
+Fuentes externas:
+- Apache Friends, XAMPP Download: https://www.apachefriends.org/download.html
+- Apache HTTP Server Project: https://httpd.apache.org/

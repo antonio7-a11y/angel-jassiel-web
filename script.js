@@ -1326,6 +1326,197 @@ window.onclick =
     };
 
 
+function configurarCarruselPortada() {
+
+    const portada = document.querySelector(".hero");
+
+    if (!portada) {
+        return;
+    }
+
+    const diapositivas = Array.from(
+        portada.querySelectorAll(".hero-slide")
+    );
+    const contenedorPuntos =
+        portada.querySelector(".hero-carousel-dots");
+    const botonAnterior =
+        portada.querySelector(".hero-carousel-prev");
+    const botonSiguiente =
+        portada.querySelector(".hero-carousel-next");
+
+    if (
+        diapositivas.length < 2 ||
+        !contenedorPuntos ||
+        !botonAnterior ||
+        !botonSiguiente
+    ) {
+        return;
+    }
+
+    let indiceActual = 0;
+    let temporizador = null;
+
+    const movimientoReducido =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+    const puntos = diapositivas.map(
+        (diapositiva, indice) => {
+
+            const punto =
+                document.createElement("button");
+
+            punto.type = "button";
+            punto.className = "hero-carousel-dot";
+            punto.setAttribute(
+                "aria-label",
+                `Mostrar imagen ${indice + 1}`
+            );
+
+            punto.addEventListener("click", () => {
+                mostrarDiapositiva(indice);
+                iniciarCarrusel();
+            });
+
+            contenedorPuntos.appendChild(punto);
+
+            return punto;
+        }
+    );
+
+    function mostrarDiapositiva(indice) {
+
+        indiceActual =
+            (indice + diapositivas.length) %
+            diapositivas.length;
+
+        diapositivas.forEach(
+            (diapositiva, posicion) => {
+
+                const activa =
+                    posicion === indiceActual;
+
+                diapositiva.classList.toggle(
+                    "is-active",
+                    activa
+                );
+
+                puntos[posicion].classList.toggle(
+                    "is-active",
+                    activa
+                );
+
+                puntos[posicion].setAttribute(
+                    "aria-current",
+                    activa ? "true" : "false"
+                );
+            }
+        );
+    }
+
+    function detenerCarrusel() {
+
+        if (temporizador) {
+            window.clearInterval(temporizador);
+            temporizador = null;
+        }
+    }
+
+    function iniciarCarrusel() {
+
+        detenerCarrusel();
+
+        if (movimientoReducido) {
+            return;
+        }
+
+        temporizador = window.setInterval(
+            () => mostrarDiapositiva(
+                indiceActual + 1
+            ),
+            6000
+        );
+    }
+
+    botonAnterior.addEventListener("click", () => {
+        mostrarDiapositiva(indiceActual - 1);
+        iniciarCarrusel();
+    });
+
+    botonSiguiente.addEventListener("click", () => {
+        mostrarDiapositiva(indiceActual + 1);
+        iniciarCarrusel();
+    });
+
+    portada.addEventListener(
+        "mouseenter",
+        detenerCarrusel
+    );
+    portada.addEventListener(
+        "mouseleave",
+        iniciarCarrusel
+    );
+    portada.addEventListener(
+        "focusin",
+        detenerCarrusel
+    );
+    portada.addEventListener(
+        "focusout",
+        iniciarCarrusel
+    );
+
+    portada.addEventListener("keydown", evento => {
+
+        if (evento.key === "ArrowLeft") {
+            mostrarDiapositiva(indiceActual - 1);
+            iniciarCarrusel();
+        }
+
+        if (evento.key === "ArrowRight") {
+            mostrarDiapositiva(indiceActual + 1);
+            iniciarCarrusel();
+        }
+    });
+
+    mostrarDiapositiva(0);
+    iniciarCarrusel();
+}
+
+function configurarCarruselAutomatico() {
+
+    const diapositivas = Array.from(
+        document.querySelectorAll(
+            ".hero .hero-slide"
+        )
+    );
+
+    if (diapositivas.length < 2) {
+        return;
+    }
+
+    let indiceActual = 0;
+
+    function mostrarSiguienteImagen() {
+
+        diapositivas[indiceActual]
+            .classList.remove("is-active");
+
+        indiceActual =
+            (indiceActual + 1) %
+            diapositivas.length;
+
+        diapositivas[indiceActual]
+            .classList.add("is-active");
+    }
+
+    window.setInterval(
+        mostrarSiguienteImagen,
+        5000
+    );
+}
+
+
 /* ===============================
        INICIAR LA PÁGINA
 ================================ */
@@ -1333,6 +1524,8 @@ window.onclick =
 document.addEventListener(
     "DOMContentLoaded",
     function() {
+
+        configurarCarruselAutomatico();
 
         configurarCatalogoExpandible();
 

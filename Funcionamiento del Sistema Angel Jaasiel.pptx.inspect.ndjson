@@ -1,0 +1,75 @@
+{"kind":"deck","id":"pr/tsueb2","name":"Deck"}
+{"kind":"layout","layoutId":"e290117d-e804-45de-9434-060ec98eb340","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"b5e92d62-b940-4886-b695-04496d6a1fbd","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/g0gnl2","slide":1,"title":"ANGEL JAASIEL","textShapes":4}
+{"kind":"shape","id":"sh/q5greto7","slide":1,"bbox":[918,0,362,720]}
+{"kind":"shape","id":"sh/d8rq9o7y","slide":1,"bbox":[996,110,160,160]}
+{"kind":"textbox","id":"sh/c7i9g36d","slide":1,"text":"ANGEL JAASIEL","textPreview":"ANGEL JAASIEL","textChars":13,"textLines":1,"bbox":[64,54,560,40]}
+{"kind":"textbox","id":"sh/za98byp4","slide":1,"name":"deck-title","text":"Funcionamiento\ndel sistema","textPreview":"Funcionamiento | del sistema","textChars":26,"textLines":2,"bbox":[64,180,790,238]}
+{"kind":"textbox","id":"sh/y90ritoj","slide":1,"text":"Gestión integrada de clientes, prendas, alquileres y pagos","textPreview":"Gestión integrada de clientes, prendas, alquileres y pagos","textChars":58,"textLines":1,"bbox":[64,488,760,84]}
+{"kind":"textbox","id":"sh/lcrad87a","slide":1,"text":"Presentación breve","textPreview":"Presentación breve","textChars":18,"textLines":1,"bbox":[64,624,360,32]}
+{"kind":"notes","id":"nt/g0gnl2","slide":1,"text":"Presentar el sistema como una solución web para administrar el alquiler de prendas y servicios para eventos.\nLa idea principal es que todos los módulos comparten información mediante una sola base de datos.\n\n[Sources]\n- Proyecto local Angel Jaasiel: archivos HTML, JavaScript, PHP y base de datos MySQL.\n[/Sources]"}
+{"kind":"slide","id":"sl/tu4phs","slide":2,"title":"El sistema centraliza toda la operación","textShapes":4}
+{"kind":"textbox","id":"sh/cv658bi9","slide":2,"name":"slide-2-title","text":"El sistema centraliza toda la operación","textPreview":"El sistema centraliza toda la operación","textChars":39,"textLines":1,"bbox":[64,42,1080,72]}
+{"kind":"textbox","id":"sh/buxof6ho","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1174,53,46,28]}
+{"kind":"textbox","id":"sh/at4n6103","slide":2,"text":"¿Qué permite hacer?","textPreview":"¿Qué permite hacer?","textChars":19,"textLines":1,"bbox":[64,166,510,46]}
+{"kind":"textbox","id":"sh/psv6dwji","slide":2,"text":"• Registrar usuarios y clientes\n• Administrar prendas y disponibilidad\n• Crear alquileres y controlar fechas\n• Registrar pagos y comprobantes\n• Gestionar devoluciones, daños y multas\n• Generar reportes para la administración","textPreview":"• Registrar usuarios y clientes | • Administrar prendas y disponibilidad | • Crear alquileres y controlar fechas | • Registrar pagos y co...","textChars":224,"textLines":6,"bbox":[64,232,520,350]}
+{"kind":"shape","id":"sh/orm54bix","slide":2,"bbox":[638,150,574,474]}
+{"kind":"image","id":"im/atk3i5kv","slide":2,"name":"","geometry":"roundRect","alt":"Panel administrador del sistema Angel Jaasiel","bbox":[656,168,538,438]}
+{"kind":"notes","id":"nt/tu4phs","slide":2,"text":"Explicar que el panel reúne los módulos administrativos en un solo lugar.\nCada módulo cumple una función, pero todos consultan o actualizan la misma información.\n\n[Sources]\n- Captura del panel administrador del proyecto Angel Jaasiel proporcionada durante el desarrollo.\n[/Sources]"}
+{"kind":"slide","id":"sl/fawpds","slide":3,"title":"Tres capas trabajan como un solo sistema","textShapes":11}
+{"kind":"textbox","id":"sh/retwvelg","slide":3,"name":"slide-3-title","text":"Tres capas trabajan como un solo sistema","textPreview":"Tres capas trabajan como un solo sistema","textChars":40,"textLines":1,"bbox":[64,42,1080,72]}
+{"kind":"textbox","id":"sh/cf2d4jm1","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1174,53,46,28]}
+{"kind":"shape","id":"sh/dgbexo3m","slide":3,"bbox":[64,192,336,376]}
+{"kind":"shape","id":"sh/ehkf6t4r","slide":3,"bbox":[92,220,62,62]}
+{"kind":"textbox","id":"sh/zitwzylc","slide":3,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[92,229,62,40]}
+{"kind":"textbox","id":"sh/0j2x83mx","slide":3,"text":"Interfaz web","textPreview":"Interfaz web","textChars":12,"textLines":1,"bbox":[92,316,280,54]}
+{"kind":"textbox","id":"sh/1kbe183i","slide":3,"text":"HTML, CSS y JavaScript muestran el catálogo, formularios y panel administrativo.","textPreview":"HTML, CSS y JavaScript muestran el catálogo, formularios y panel administrativo.","textChars":80,"textLines":1,"bbox":[92,388,280,142]}
+{"kind":"shape","id":"sh/ml4fad43","slide":3,"bbox":[448,192,336,376]}
+{"kind":"shape","id":"sh/n6dw3ylo","slide":3,"bbox":[476,220,62,62]}
+{"kind":"textbox","id":"sh/3e587up0","slide":3,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[476,229,62,40]}
+{"kind":"textbox","id":"sh/idwry9of","slide":3,"text":"Servidor","textPreview":"Servidor","textChars":8,"textLines":1,"bbox":[476,316,280,54]}
+{"kind":"textbox","id":"sh/507q9476","slide":3,"text":"Apache recibe las solicitudes y PHP procesa validaciones, sesiones y operaciones.","textPreview":"Apache recibe las solicitudes y PHP procesa validaciones, sesiones y operaciones.","textChars":81,"textLines":1,"bbox":[476,388,280,142]}
+{"kind":"shape","id":"sh/4ze90z6l","slide":3,"bbox":[832,192,336,376]}
+{"kind":"shape","id":"sh/va583up4","slide":3,"bbox":[860,220,62,62]}
+{"kind":"textbox","id":"sh/u9wrupoj","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[860,229,62,40]}
+{"kind":"textbox","id":"sh/hcnq547u","slide":3,"text":"Base de datos","textPreview":"Base de datos","textChars":13,"textLines":1,"bbox":[860,316,280,54]}
+{"kind":"textbox","id":"sh/gbe9wz69","slide":3,"text":"MySQL conserva clientes, prendas, alquileres, pagos, comprobantes y devoluciones.","textPreview":"MySQL conserva clientes, prendas, alquileres, pagos, comprobantes y devoluciones.","textChars":81,"textLines":1,"bbox":[860,388,280,142]}
+{"kind":"notes","id":"nt/fawpds","slide":3,"text":"El navegador no se conecta directamente con MySQL.\nLa interfaz envía solicitudes a Apache; Apache ejecuta PHP; PHP consulta o modifica MySQL y devuelve el resultado.\n\n[Sources]\n- Arquitectura observada en el proyecto local: frontend HTML/JS, endpoints PHP y conexión MySQL.\n[/Sources]"}
+{"kind":"slide","id":"sl/tubavv","slide":4,"title":"La información acompaña todo el alquiler","textShapes":12}
+{"kind":"textbox","id":"sh/cf2lov21","slide":4,"name":"slide-4-title","text":"La información acompaña todo el alquiler","textPreview":"La información acompaña todo el alquiler","textChars":40,"textLines":1,"bbox":[64,42,1080,72]}
+{"kind":"textbox","id":"sh/betkvq1g","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1174,53,46,28]}
+{"kind":"shape","id":"sh/adk3mlkb","slide":4,"bbox":[360,302,112,54]}
+{"kind":"shape","id":"sh/pcb2tg3q","slide":4,"bbox":[760,302,112,54]}
+{"kind":"shape","id":"sh/ob2lkv25","slide":4,"bbox":[72,196,320,324]}
+{"kind":"textbox","id":"sh/natkrqlk","slide":4,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[100,226,76,42]}
+{"kind":"textbox","id":"sh/29k3ilkz","slide":4,"text":"Registro","textPreview":"Registro","textChars":8,"textLines":1,"bbox":[100,294,264,54]}
+{"kind":"textbox","id":"sh/98fm5kju","slide":4,"text":"Se registra al cliente y se selecciona una prenda disponible.","textPreview":"Se registra al cliente y se selecciona una prenda disponible.","textChars":61,"textLines":1,"bbox":[100,370,264,112]}
+{"kind":"shape","id":"sh/87mlwf29","slide":4,"bbox":[472,196,320,324]}
+{"kind":"textbox","id":"sh/6pcbex4j","slide":4,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[500,226,76,42]}
+{"kind":"textbox","id":"sh/rqlsn254","slide":4,"text":"Operación","textPreview":"Operación","textChars":9,"textLines":1,"bbox":[500,294,264,54]}
+{"kind":"textbox","id":"sh/srutg7mp","slide":4,"text":"El alquiler vincula cliente, prenda, fechas y usuario administrador.","textPreview":"El alquiler vincula cliente, prenda, fechas y usuario administrador.","textChars":68,"textLines":1,"bbox":[500,370,264,112]}
+{"kind":"shape","id":"sh/ts3apcna","slide":4,"bbox":[872,196,320,324]}
+{"kind":"textbox","id":"sh/ilsbad4n","slide":4,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[900,226,76,42]}
+{"kind":"textbox","id":"sh/jm1sji58","slide":4,"text":"Seguimiento","textPreview":"Seguimiento","textChars":11,"textLines":1,"bbox":[900,294,264,54]}
+{"kind":"textbox","id":"sh/4nutcnmt","slide":4,"text":"Pago, comprobante y devolución conservan la misma relación.","textPreview":"Pago, comprobante y devolución conservan la misma relación.","textChars":59,"textLines":1,"bbox":[900,370,264,112]}
+{"kind":"textbox","id":"sh/5o3alsny","slide":4,"text":"Resultado: menos duplicación, identificación clara y datos consistentes.","textPreview":"Resultado: menos duplicación, identificación clara y datos consistentes.","textChars":72,"textLines":1,"bbox":[128,584,1024,46]}
+{"kind":"notes","id":"nt/tubavv","slide":4,"text":"Usar un ejemplo: un cliente alquila una prenda; el ID del alquiler conecta después el pago, el comprobante y la devolución.\nLos nombres se muestran junto a los IDs para facilitar la identificación sin perder precisión.\n\n[Sources]\n- Relaciones implementadas en los módulos de alquileres, pagos, comprobantes, devoluciones, daños y multas del proyecto.\n[/Sources]"}
+{"kind":"slide","id":"sl/tflo5s","slide":5,"title":"XAMPP simplifica el entorno local","textShapes":8}
+{"kind":"textbox","id":"sh/b6d4jqlc","slide":5,"name":"slide-5-title","text":"XAMPP simplifica el entorno local","textPreview":"XAMPP simplifica el entorno local","textChars":33,"textLines":1,"bbox":[64,42,1080,72]}
+{"kind":"textbox","id":"sh/c7m5sv2h","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1174,53,46,28]}
+{"kind":"textbox","id":"sh/x8vml032","slide":5,"text":"Se utiliza XAMPP porque reúne en una sola instalación las herramientas necesarias para ejecutar y probar el sistema en una computadora.","textPreview":"Se utiliza XAMPP porque reúne en una sola instalación las herramientas necesarias para ejecutar y probar el sistema en una computadora.","textChars":135,"textLines":1,"bbox":[64,146,1150,88]}
+{"kind":"shape","id":"sh/2h4nmlkf","slide":5,"bbox":[64,278,546,250]}
+{"kind":"textbox","id":"sh/nid4f6l0","slide":5,"text":"XAMPP","textPreview":"XAMPP","textChars":5,"textLines":1,"bbox":[94,310,470,48]}
+{"kind":"textbox","id":"sh/ojm5ob2l","slide":5,"text":"• Instala Apache, PHP y MariaDB/MySQL\n• Facilita iniciar y detener servicios\n• Permite desarrollar sin publicar en Internet","textPreview":"• Instala Apache, PHP y MariaDB/MySQL | • Facilita iniciar y detener servicios | • Permite desarrollar sin publicar en Internet","textChars":123,"textLines":3,"bbox":[94,380,462,124]}
+{"kind":"shape","id":"sh/pkvmhg36","slide":5,"bbox":[670,278,546,250]}
+{"kind":"textbox","id":"sh/edk3i1kj","slide":5,"text":"Apache","textPreview":"Apache","textChars":6,"textLines":1,"bbox":[700,310,470,48]}
+{"kind":"textbox","id":"sh/fet4b6l4","slide":5,"text":"• Atiende las solicitudes del navegador\n• Entrega páginas y ejecuta PHP\n• Hace posible acceder mediante localhost","textPreview":"• Atiende las solicitudes del navegador | • Entrega páginas y ejecuta PHP | • Hace posible acceder mediante localhost","textChars":113,"textLines":3,"bbox":[700,380,462,124]}
+{"kind":"textbox","id":"sh/361kb2lg","slide":5,"text":"XAMPP es el paquete de herramientas; Apache es el servidor web que atiende la página.","textPreview":"XAMPP es el paquete de herramientas; Apache es el servidor web que atiende la página.","textChars":85,"textLines":1,"bbox":[128,582,1024,54]}
+{"kind":"notes","id":"nt/tflo5s","slide":5,"text":"Aclarar que XAMPP no es la página: es el entorno local que reúne los componentes.\nApache recibe la dirección localhost:8080, localiza los archivos y permite que PHP procese la información.\n\n[Sources]\n- Apache Friends — XAMPP Download: https://www.apachefriends.org/download.html\n- Apache HTTP Server Project: https://httpd.apache.org/\n[/Sources]"}
+{"kind":"slide","id":"sl/c9gaat","slide":6,"title":"CONCLUSIÓN","textShapes":3}
+{"kind":"textbox","id":"sh/90nmd0zm","slide":6,"text":"CONCLUSIÓN","textPreview":"CONCLUSIÓN","textChars":10,"textLines":1,"bbox":[64,54,260,36]}
+{"kind":"textbox","id":"sh/mdw3il0b","slide":6,"name":"closing-title","text":"Un sistema conectado,\nclaro y trazable","textPreview":"Un sistema conectado, | claro y trazable","textChars":38,"textLines":2,"bbox":[64,180,920,214]}
+{"kind":"textbox","id":"sh/7y5kbqhw","slide":6,"text":"La base de datos mantiene la coherencia; PHP aplica la lógica; Apache permite el acceso; y la interfaz facilita el trabajo diario.","textPreview":"La base de datos mantiene la coherencia; PHP aplica la lógica; Apache permite el acceso; y la interfaz facilita el trabajo diario.","textChars":130,"textLines":1,"bbox":[64,486,950,104]}
+{"kind":"shape","id":"sh/kbulgbi5","slide":6,"bbox":[1090,86,102,502]}
+{"kind":"notes","id":"nt/c9gaat","slide":6,"text":"Cerrar destacando que el valor del sistema no está solo en cada pantalla, sino en cómo todos los módulos comparten y mantienen la información.\n\n[Sources]\n- Síntesis del funcionamiento del proyecto Angel Jaasiel.\n[/Sources]"}
