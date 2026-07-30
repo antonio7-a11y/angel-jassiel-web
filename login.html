@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Administrador</title>
+
+    <link rel="stylesheet" href="style.css?v=20260727-3">
+</head>
+<body>
+
+    <a href="index.html" class="cerrar-login">✖</a>
+
+    <section class="login-container">
+
+        <div class="login-box">
+
+            <h1>🔐 Panel Administrador</h1>
+
+            <input
+                type="text"
+                id="usuario"
+                name="usuario_login"
+                placeholder="Usuario"
+                autocomplete="username"
+                required
+            >
+
+            <div class="password-field">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+                <button
+                    type="button"
+                    id="togglePassword"
+                    class="password-toggle"
+                    aria-label="Mostrar contraseña"
+                    aria-pressed="false"
+                    title="Mostrar contraseña"
+                >👁️</button>
+            </div>
+
+            <button type="button" onclick="iniciarSesion()">
+                Ingresar
+            </button>
+
+            <p id="mensajeError"></p>
+
+        </div>
+
+    </section>
+
+    <script src="login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de daños</title>
+    <link rel="stylesheet" href="style.css?v=20260727-3">
+</head>
+<body class="panel-page">
+    <main class="modulo-admin">
+        <a class="volver-admin" href="admin.html">← Volver al panel</a>
+        <h1>🧵 Gestión de daños</h1>
+
+        <section>
+            <h2>Registrar daño</h2>
+            <select id="id_devolucion">
+                <option value="">Seleccione una devolución</option>
+            </select>
+            <input id="tipo_dano" maxlength="100" placeholder="Tipo de daño">
+            <textarea id="reposicion_acordada" maxlength="200" placeholder="Reposición acordada (opcional)"></textarea>
+            <label for="fecha_registro">Fecha de registro</label>
+            <input id="fecha_registro" type="datetime-local">
+            <button type="button" onclick="registrarDano()">Registrar daño</button>
+            <p id="mensajeDano"></p>
+        </section>
+
+        <hr>
+
+        <h2>Daños registrados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Devolución</th>
+                    <th>Cliente</th>
+                    <th>Prenda</th>
+                    <th>Tipo de daño</th>
+                    <th>Reposición acordada</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody id="tablaDanos"></tbody>
+        </table>
+    </main>
+    <script src="danos.js?v=20260730-2"></script>
+</body>
+</html>

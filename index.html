@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Angel Jaasiel | Alquiler de Ternos y Vestidos
+    </title>
+
+    <link rel="stylesheet" href="style.css?v=20260730-7">
+
+    <!-- Iconos -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+<!-- =======================
+        NAVBAR
+======================== -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            Angel Jaasiel
+
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#">
+                    Inicio
+                </a>
+            </li>
+
+            <li>
+                <a href="#catalogo">
+                    Catálogo
+                </a>
+            </li>
+
+            <li>
+                <a href="#nosotros">
+                    Nosotros
+                </a>
+            </li>
+
+            <li>
+                <a href="#reservas">
+                    Reservas
+                </a>
+            </li>
+
+            <li>
+                <a id="enlaceAdmin" href="login.html">
+                    Admin
+                </a>
+            </li>
+
+            <li
+                id="cerrarSesionItem"
+                style="display:none;"
+            >
+
+                <a
+                    href="#"
+                    onclick="cerrarSesion()"
+                >
+
+                    ❌ Salir de Admin
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<!-- =======================
+        BANNER
+======================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+
+            Elegancia para cada ocasión especial
+
+        </h1>
+
+        <p>
+
+            Alquiler de ternos,
+            vestidos de gala,
+            calzado,
+            accesorios
+            y decoración de eventos.
+
+        </p>
+
+        <a
+            href="#catalogo"
+            class="btn"
+        >
+
+            Ver Catálogo
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =======================
+        CATÁLOGO
+======================== -->
+
+<section
+    id="catalogo"
+    class="catalogo"
+>
+
+    <h2>
+
+        Nuestro Catálogo
+
+    </h2>
+
+    <div class="filtros">
+
+        <div class="contenedor-buscador">
+
+            <i
+                class="fa-solid fa-magnifying-glass"
+                aria-hidden="true"
+            ></i>
+
+            <input
+                type="text"
+                id="buscador"
+                placeholder="Buscar por nombre..."
+                aria-label="Buscar productos del catálogo"
+                onkeyup="buscarProducto()"
+            >
+
+        </div>
+
+        <button
+            class="filtro-btn active"
+            aria-pressed="true"
+            onclick="filtrarCategoria('todos', event)"
+        >
+
+            <i class="fa-solid fa-border-all" aria-hidden="true"></i>
+            <span>Todos</span>
+
+        </button>
+
+        <button
+            class="filtro-btn"
+            aria-pressed="false"
+            onclick="filtrarCategoria('ternos', event)"
+        >
+
+            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+            <span>Ternos</span>
+
+        </button>
+
+        <button
+            class="filtro-btn"
+            aria-pressed="false"
+            onclick="filtrarCategoria('vestidos', event)"
+        >
+
+            <i class="fa-solid fa-person-dress" aria-hidden="true"></i>
+            <span>Vestidos</span>
+
+        </button>
+
+        <button
+            class="filtro-btn"
+            aria-pressed="false"
+            onclick="filtrarCategoria('calzado', event)"
+        >
+
+            <i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>
+            <span>Calzado</span>
+
+        </button>
+
+        <button
+            class="filtro-btn"
+            aria-pressed="false"
+            onclick="filtrarCategoria('joyas', event)"
+        >
+
+            <i class="fa-regular fa-gem" aria-hidden="true"></i>
+            <span>Joyas</span>
+
+        </button>
+
+        <button
+            class="filtro-btn"
+            aria-pressed="false"
+            onclick="filtrarCategoria('decoraciones', event)"
+        >
+
+            <i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i>
+            <span>Decoración</span>
+
+        </button>
+
+    </div>
+
+    <div
+        id="catalogoSinResultados"
+        class="catalogo-vacio"
+        hidden
+        role="status"
+    >
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <strong>No encontramos productos</strong>
+        <span>Prueba con otro nombre o elige una categoría diferente.</span>
+    </div>
+        <!-- =======================
+            TERNOS
+    ======================== -->
+
+    <h3 class="categoria-titulo">
+        Ternos
+    </h3>
+
+    <div class="cards categoria ternos">
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/ternos-principales/terno-ejecutivo-negro.jpg"
+                alt="Terno Ejecutivo Negro"
+            >
+
+            <h3>
+                Terno Ejecutivo Negro
+            </h3>
+
+            <button
+                onclick="reservarProducto('Terno Ejecutivo Negro')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Elegancia clásica para eventos formales.
+            </p>
+
+            <span>
+                S/ 80
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/ternos-principales/terno-azul-marino.jpg"
+                alt="Terno Azul Marino"
+            >
+
+            <h3>
+                Terno Azul Marino
+            </h3>
+
+            <button
+                onclick="reservarProducto('Terno Azul Marino')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Ideal para matrimonios y graduaciones.
+            </p>
+
+            <span>
+                S/ 90
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/ternos-principales/terno-gris-premium.jpg"
+                alt="Terno Gris Premium"
+            >
+
+            <h3>
+                Terno Gris Premium
+            </h3>
+
+            <button
+                onclick="reservarProducto('Terno Gris Premium')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Diseño moderno y sofisticado.
+            </p>
+
+            <span>
+                S/ 95
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/ternos-principales/terno-novio.jpg"
+                alt="Terno de Novio"
+            >
+
+            <h3>
+                Terno de Novio
+            </h3>
+
+            <button
+                onclick="reservarProducto('Terno de Novio')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Perfecto para bodas y eventos exclusivos.
+            </p>
+
+            <span>
+                S/ 120
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- =======================
+            VESTIDOS
+    ======================== -->
+
+    <h3 class="categoria-titulo">
+        Vestidos
+    </h3>
+
+    <div class="cards categoria vestidos">
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/vestidos-nuevos/vestido-gala-sirena.jpg"
+                alt="Vestido de Gala Sirena"
+            >
+
+            <h3>
+                Vestido de Gala Sirena
+            </h3>
+
+            <button
+                onclick="reservarProducto('Vestido de Gala Sirena')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Silueta sirena con acabado elegante para bodas.
+            </p>
+
+            <span>
+                S/ 120
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="https://unsplash.com/photos/i3NBcN0fJfg/download?force=true&w=900"
+                alt="Vestido Quinceañera"
+            >
+
+            <h3>
+                Vestido Quinceañera
+            </h3>
+
+            <button
+                onclick="reservarProducto('Vestido Quinceañera')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Diseño de gala con volumen y estilo romántico.
+            </p>
+
+            <span>
+                S/ 150
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/vestidos-nuevos/vestido-corte-princesa.jpg"
+                alt="Vestido Corte Princesa"
+            >
+
+            <h3>
+                Vestido Corte Princesa
+            </h3>
+
+            <button
+                onclick="reservarProducto('Vestido Corte Princesa')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Corte princesa con caída amplia y detalles delicados.
+            </p>
+
+            <span>
+                S/ 130
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/vestidos-nuevos/vestido-novia.jpg"
+                alt="Vestido de Novia"
+            >
+
+            <h3>
+                Vestido de Novia
+            </h3>
+
+            <button
+                onclick="reservarProducto('Vestido de Novia')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Vestido blanco de encaje para una ceremonia inolvidable.
+            </p>
+
+            <span>
+                S/ 250
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- =======================
+            CALZADO
+    ======================== -->
+
+    <h3 class="categoria-titulo">
+        Zapatos y Tacos
+    </h3>
+
+    <div class="cards categoria calzado">
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/calzado-nuevo/zapato-formal-negro.jpg"
+                alt="Zapato Formal Negro"
+            >
+
+            <h3>
+                Zapato Formal Negro
+            </h3>
+
+            <button
+                onclick="reservarProducto('Zapato Formal Negro')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Ideal para ternos y eventos.
+            </p>
+
+            <span>
+                S/ 40
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/calzado-nuevo/zapato-charol.jpg"
+                alt="Zapato Charol"
+            >
+
+            <h3>
+                Zapato Charol
+            </h3>
+
+            <button
+                onclick="reservarProducto('Zapato Charol')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Acabado brillante premium.
+            </p>
+
+            <span>
+                S/ 50
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/calzado-nuevo/tacones-elegantes.jpg"
+                alt="Tacones Elegantes"
+            >
+
+            <h3>
+                Tacones Elegantes
+            </h3>
+
+            <button
+                onclick="reservarProducto('Tacones Elegantes')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Combinan con vestidos de gala.
+            </p>
+
+            <span>
+                S/ 55
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <img
+                src="imagenes/catalogo/calzado-nuevo/sandalias-fiesta.jpg"
+                alt="Sandalias de Fiesta"
+            >
+
+            <h3>
+                Sandalias de Fiesta
+            </h3>
+
+            <button
+                onclick="reservarProducto('Sandalias de Fiesta')"
+                class="btn-reservar"
+            >
+                Reservar
+            </button>
+
+            <p>
+                Comodidad y estilo.
+            </p>
+
+            <span>
+                S/ 45
+            </span>
+
+        </div>
+
+    </div>
+    <!-- =======================
+        JOYAS
+======================== -->
+
+<h3 class="categoria-titulo">
+    Collares y Accesorios
+</h3>
+
+<div class="cards categoria joyas">
+
+    <div class="card">
+
+        <img
+            src="imagenes/catalogo/joyas-nuevas/collar-perlado.jpg"
+            alt="Collar Perlado">
+
+        <h3>Collar Perlado</h3>
+
+        <button
+            onclick="reservarProducto('Collar Perlado')"
+            class="btn-reservar">
+
+            Reservar
+
+        </button>
+
+        <p>
+            Elegancia para cualquier ocasión.
+        </p>
+
+        <span>
+            S/ 25
+        </span>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="imagenes/catalogo/joyas-nuevas/collar-dorado.jpg"
+            alt="Collar Dorado">
+
+        <h3>Collar Dorado</h3>
+
+        <button
+            onclick="reservarProducto('Collar Dorado')"
+            class="btn-reservar">
+
+            Reservar
+
+        </button>
+
+        <p>
+            Diseño moderno y exclusivo.
+        </p>
+
+        <span>
+            S/ 30
+        </span>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="imagenes/catalogo/joyas-nuevas/aretes-elegantes.jpg"
+            alt="Aretes Elegantes">
+
+        <h3>Aretes Elegantes</h3>
+
+        <button
+            onclick="reservarProducto('Aretes Elegantes')"
+            class="btn-reservar">
+
+            Reservar
+
+        </button>
+
+        <p>
+            Complemento perfecto.
+        </p>
+
+        <span>
+            S/ 20
+        </span>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="imagenes/catalogo/joyas-nuevas/pulsera-premium.jpg"
+            alt="Pulsera Premium">
+
+        <h3>Pulsera Premium</h3>
+
+        <button
+            onclick="reservarProducto('Pulsera Premium')"
+            class="btn-reservar">
+
+            Reservar
+
+        </button>
+
+        <p>
+            Accesorio sofisticado.
+        </p>
+
+        <span>
+            S/ 25
+        </span>
+
+    </div>
+
+</div>
+
+<!-- =======================
+        DECORACIONES
+======================== -->
+
+<h3 class="categoria-titulo">
+    🎉 Decoraciones para Eventos
+</h3>
+
+<div class="cards categoria decoraciones">
+
+    <div class="card">
+
+        <img
+            src="imagenes/catalogo/decoraciones-nuevas/decoracion-bodas.jpg"
+            alt="Boda">
+
+        <h3>Decoración para Bodas</h3>
+
+        <button
+            onclick="reservarProducto('Decoración para Bodas')"
+            class="btn-reservar">
+
+            Reservar
+
+        </button>
+
+        <p>
+            Ambientes elegantes y románticos.
+        </p>
+
+        <span>
+            Consultar
+        </span>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="imagenes/catalogo/decoraciones-nuevas/decoracion-quinceanera.jpg"
+            alt="Quinceañeros">
+
+        <h3>Decoración de Quinceañeros</h3>
+
+        <button
+            onclick="reservarProducto('Decoración de Quinceañeros')"
+            class="btn-reservar">
+
+            Reservar
+
+        </button>
+
+        <p>
+            Temáticas personalizadas.
+        </p>
+
+        <span>
+            Consultar
+        </span>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="imagenes/catalogo/decoraciones-nuevas/decoracion-graduaciones.jpg"
+            alt="Graduaciones">
+
+        <h3>Decoración para Graduaciones</h3>
+
+        <button
+            onclick="reservarProducto('Decoración para Graduaciones')"
+            class="btn-reservar">
+
+            Reservar
+
+        </button>
+
+        <p>
+            Celebraciones inolvidables.
+        </p>
+
+        <span>
+            Consultar
+        </span>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="imagenes/catalogo/decoraciones-nuevas/eventos-corporativos.jpg"
+            alt="Eventos Corporativos">
+
+        <h3>Eventos Corporativos</h3>
+
+        <button
+            onclick="reservarProducto('Eventos Corporativos')"
+            class="btn-reservar">
+
+            Reservar
+
+        </button>
+
+        <p>
+            Decoración profesional para empresas.
+        </p>
+
+        <span>
+            Consultar
+        </span>
+
+    </div>
+
+</div>
+
+<!-- =======================
+      PRODUCTOS DESDE MYSQL
+======================== -->
+
+<section id="catalogo-admin">
+
+    <h2>
+        🆕 Prendas Agregadas Recientemente
+    </h2>
+
+    <div
+        id="productos-dinamicos"
+        class="cards">
+
+        <!-- Aquí el script.js cargará automáticamente
+             las prendas desde la base de datos -->
+
+    </div>
+
+</section>
+<!-- =======================
+        NOSOTROS
+======================== -->
+
+<section id="nosotros" class="nosotros">
+
+    <div class="nosotros-exclusivo">
+
+        <header class="nosotros-encabezado">
+
+            <span class="nosotros-etiqueta">
+                <i class="fa-solid fa-gem"></i>
+                Nuestra esencia
+            </span>
+
+            <div>
+                <h2>Sobre Nosotros</h2>
+
+                <p>
+                    Elegancia, atención y detalles pensados para convertir
+                    cada celebración en un recuerdo inolvidable.
+                </p>
+            </div>
+
+        </header>
+
+        <div class="nosotros-contenido">
+
+            <div class="nosotros-historia">
+
+                <p class="nosotros-destacado">
+                    Angel Jaasiel es una empresa especializada en el alquiler
+                    de ternos, vestidos de gala, calzado, accesorios y
+                    decoración para todo tipo de eventos sociales.
+                </p>
+
+                <p>
+                    Nuestro compromiso es ayudarte a lucir elegante y hacer de
+                    cada celebración un momento inolvidable, ofreciendo
+                    productos de alta calidad, modernos y cuidadosamente
+                    seleccionados para cada ocasión.
+                </p>
+
+                <p>
+                    Contamos con una amplia variedad de diseños para hombres,
+                    mujeres y niños, adaptándonos a diferentes estilos, gustos
+                    y presupuestos.
+                </p>
+
+                <p>
+                    Además, ponemos a tu disposición un completo servicio de
+                    decoración para matrimonios, quinceañeros, promociones,
+                    bautizos, cumpleaños, aniversarios y cualquier evento
+                    especial que merezca un ambiente único y memorable.
+                </p>
+
+            </div>
+
+            <aside class="nosotros-manifiesto">
+
+                <span class="nosotros-monograma">AJ</span>
+
+                <blockquote>
+                    “En Angel Jaasiel creemos que cada detalle marca la
+                    diferencia.”
+                </blockquote>
+
+                <p>
+                    Por eso brindamos una atención personalizada para ayudarte
+                    a encontrar el atuendo y la decoración ideales según tus
+                    necesidades.
+                </p>
+
+                <p>
+                    Nuestro objetivo es ofrecer una experiencia confiable,
+                    cómoda y de excelencia para que solo te preocupes por
+                    disfrutar tu gran día.
+                </p>
+
+            </aside>
+
+        </div>
+
+        <div class="nosotros-valores">
+
+            <div>
+                <span>01</span>
+                <p>
+                    <strong>Calidad seleccionada</strong>
+                    Prendas y detalles elegidos cuidadosamente.
+                </p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <p>
+                    <strong>Atención personal</strong>
+                    Una recomendación pensada para cada ocasión.
+                </p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <p>
+                    <strong>Experiencias memorables</strong>
+                    Todo preparado para que disfrutes tu gran día.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================
+        RESERVAS
+======================== -->
+
+<section id="reservas" class="reservas">
+
+    <div class="reserva-exclusiva">
+
+        <div class="reserva-presentacion">
+
+            <span class="reserva-etiqueta">
+                <i class="fa-solid fa-gem"></i>
+                Atención personalizada
+            </span>
+
+            <h2>Reserva tus Prendas</h2>
+
+            <p>
+                Cuéntanos qué necesitas y prepararemos una atención especial
+                para tu próxima ocasión.
+            </p>
+
+            <div class="reserva-beneficios">
+
+                <div>
+                    <span><i class="fa-solid fa-check"></i></span>
+                    <p>
+                        <strong>Selección exclusiva</strong>
+                        Prendas elegidas para tu evento.
+                    </p>
+                </div>
+
+                <div>
+                    <span><i class="fa-regular fa-calendar-check"></i></span>
+                    <p>
+                        <strong>Fecha asegurada</strong>
+                        Consulta disponibilidad rápidamente.
+                    </p>
+                </div>
+
+                <div>
+                    <span><i class="fa-brands fa-whatsapp"></i></span>
+                    <p>
+                        <strong>Respuesta directa</strong>
+                        Coordinación personal por WhatsApp.
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="reserva-firma">
+                ANGEL JAASIEL
+                <span>Boutique &amp; Eventos</span>
+            </p>
+
+        </div>
+
+        <div class="reserva-formulario">
+
+            <div class="reserva-formulario-encabezado">
+                <span>Solicitud de reserva</span>
+                <strong>01</strong>
+            </div>
+
+            <form id="formReserva">
+
+                <label class="reserva-campo" for="nombre">
+                    <span>Nombre completo</span>
+                    <span class="reserva-control">
+                        <i class="fa-regular fa-user"></i>
+                        <input
+                            type="text"
+                            id="nombre"
+                            placeholder="Escribe tu nombre"
+                            required>
+                    </span>
+                </label>
+
+                <label class="reserva-campo" for="telefono">
+                    <span>Número de teléfono</span>
+                    <span class="reserva-control">
+                        <i class="fa-solid fa-phone"></i>
+                        <input
+                            type="tel"
+                            id="telefono"
+                            placeholder="Ej. 999 999 999"
+                            required>
+                    </span>
+                </label>
+
+                <label class="reserva-campo reserva-campo-ancho" for="producto">
+                    <span>Producto que desea reservar</span>
+                    <span class="reserva-control">
+                        <i class="fa-solid fa-shirt"></i>
+                        <input
+                            type="text"
+                            id="producto"
+                            placeholder="Nombre de la prenda o accesorio"
+                            required>
+                    </span>
+                </label>
+
+                <label class="reserva-campo reserva-campo-ancho" for="fechaEvento">
+                    <span>Fecha del evento</span>
+                    <span class="reserva-control">
+                        <i class="fa-regular fa-calendar"></i>
+                        <input
+                            type="date"
+                            id="fechaEvento"
+                            required>
+                    </span>
+                </label>
+
+                <label class="reserva-campo reserva-campo-ancho" for="comentario">
+                    <span>Comentarios adicionales</span>
+                    <span class="reserva-control reserva-area">
+                        <i class="fa-regular fa-message"></i>
+                        <textarea
+                            id="comentario"
+                            rows="4"
+                            placeholder="Talla, color u otro detalle especial"></textarea>
+                    </span>
+                </label>
+
+                <button
+                    type="button"
+                    onclick="enviarReserva()">
+                    <span>
+                        Reservar por WhatsApp
+                        <small>Enviar solicitud ahora</small>
+                    </span>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </button>
+
+                <p class="reserva-seguridad">
+                    <i class="fa-solid fa-lock"></i>
+                    Tus datos se utilizan únicamente para coordinar la reserva.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================
+        CONTACTO
+======================== -->
+
+<section id="contacto" class="contacto">
+
+    <h2>Contáctanos</h2>
+
+    <p>
+        <i class="fa-brands fa-whatsapp"></i>
+        +51 999 999 999
+    </p>
+
+    <p>
+        <i class="fa-solid fa-envelope"></i>
+        contacto@angeljassiel.com
+    </p>
+
+</section>
+
+<footer>
+
+    <p>
+
+        © 2026 Angel Jaasiel - Todos los derechos reservados.
+
+    </p>
+
+</footer>
+
+<!-- =======================
+      BOTÓN ADMIN
+======================== -->
+
+<a
+    id="btnPanelAdmin"
+    class="btn-panel-admin"
+    href="admin.html"
+    style="display:none;">
+
+    ⚙️ Panel de gestión
+
+</a>
+
+<button
+    id="btnAdmin"
+    class="btn-admin"
+    onclick="abrirModal()">
+
+    ➕ Agregar Prenda
+
+</button>
+
+<button
+    id="btnCerrarAdmin"
+    class="btn-cerrar-admin"
+    onclick="cerrarSesion()">
+
+    ✖
+
+</button>
+
+<!-- =======================
+      MODAL MYSQL
+======================== -->
+
+<div id="modalProducto" class="modal">
+
+    <div class="modal-contenido">
+
+        <span
+            class="cerrar-modal"
+            onclick="cerrarModal()">
+            &times;
+        </span>
+
+        <h2>Agregar Prenda</h2>
+
+        <input
+            type="text"
+            id="nuevoCodigo"
+            placeholder="Código de la prenda">
+
+        <input
+            type="text"
+            id="nuevoNombre"
+            placeholder="Nombre de la prenda">
+
+        <input
+            type="text"
+            id="nuevaTalla"
+            placeholder="Talla">
+
+        <input
+            type="text"
+            id="nuevoColor"
+            placeholder="Color">
+
+        <select id="nuevaCategoria">
+
+            <option value="TERNO">Terno</option>
+            <option value="VESTIDO">Vestido</option>
+            <option value="CALZADO">Calzado</option>
+            <option value="JOYA">Joya</option>
+            <option value="DECORACION">Decoración</option>
+
+        </select>
+
+        <input
+            type="number"
+            id="nuevoPrecio"
+            placeholder="Precio de alquiler"
+            min="0"
+            step="0.01">
+
+        <input
+            type="url"
+            id="nuevaImagen"
+            placeholder="URL de la imagen">
+
+        <p id="mensajeProducto"></p>
+
+        <button
+            type="button"
+            onclick="guardarProducto()">
+            Guardar Prenda
+        </button>
+
+        <button
+            type="button"
+            onclick="cerrarModal()">
+            Cancelar
+        </button>
+
+    </div>
+
+</div>
+
+    <script src="script.js?v=20260730-10"></script>
+<script src="lightbox.js?v=20260728-1"></script>
+
+<a
+    href="https://wa.me/939736403"
+    class="whatsapp"
+    target="_blank">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+</body>
+
+</html>

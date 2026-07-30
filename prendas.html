@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Prendas</title>
+
+<link rel="stylesheet" href="style.css?v=20260727-3">
+
+</head>
+
+<body class="panel-page">
+
+<a class="volver-admin" href="admin.html">← Volver al panel</a>
+
+<h1>Gestión de Prendas</h1>
+
+<input id="codigo" placeholder="Código">
+
+<input id="nombre" placeholder="Nombre">
+
+<input id="talla" placeholder="Talla">
+
+<input id="color" placeholder="Color">
+
+<select id="tipo">
+
+<option value="TERNO">Terno</option>
+
+<option value="VESTIDO">Vestido</option>
+
+<option value="CALZADO">Calzado</option>
+
+<option value="JOYA">Joya</option>
+
+<option value="DECORACION">Decoración</option>
+
+</select>
+
+<input id="precio" type="number" step="0.01" placeholder="Precio">
+
+<button onclick="registrarPrenda()">
+
+Registrar
+
+</button>
+
+<p id="mensaje"></p>
+
+<hr>
+
+<table border="1">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Código</th>
+
+<th>Nombre</th>
+
+<th>Talla</th>
+
+<th>Color</th>
+
+<th>Tipo</th>
+
+<th>Estado</th>
+
+<th>Precio</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaPrendas">
+
+</tbody>
+
+</table>
+
+<script src="prendas.js"></script>
+
+</body>
+</html>

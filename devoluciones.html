@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gestión de devoluciones</title>
+
+    <link rel="stylesheet" href="style.css?v=20260727-3">
+</head>
+
+<body class="panel-page">
+
+    <a class="volver-admin" href="admin.html">← Volver al panel</a>
+
+    <h1>Gestión de devoluciones</h1>
+
+    <section>
+
+        <h2>Registrar devolución</h2>
+
+        <select id="id_alquiler">
+            <option value="">Seleccione un alquiler</option>
+        </select>
+
+        <label>Fecha de devolución</label>
+
+        <input
+            type="datetime-local"
+            id="fecha_devolucion"
+        >
+
+        <select id="estado_prenda">
+            <option value="BUENO">Bueno</option>
+            <option value="DAÑADO">Dañado</option>
+            <option value="CON_REPOSICION">
+                Con reposición
+            </option>
+        </select>
+
+        <select id="es_tardia">
+            <option value="0">No es tardía</option>
+            <option value="1">Sí es tardía</option>
+        </select>
+
+        <button
+            type="button"
+            onclick="registrarDevolucion()"
+        >
+            Registrar devolución
+        </button>
+
+        <p id="mensajeDevolucion"></p>
+
+    </section>
+
+    <hr>
+
+    <section>
+
+        <h2>Devoluciones registradas</h2>
+
+        <table border="1">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Alquiler</th>
+                    <th>Cliente</th>
+                    <th>Prenda</th>
+                    <th>Fecha de devolución</th>
+                    <th>Estado de prenda</th>
+                    <th>¿Es tardía?</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaDevoluciones"></tbody>
+
+        </table>
+
+    </section>
+
+    <script src="devoluciones.js?v=20260730-2"></script>
+
+</body>
+</html>

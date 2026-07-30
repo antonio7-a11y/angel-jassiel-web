@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gestión de alquileres</title>
+
+    <link rel="stylesheet" href="style.css?v=20260727-3">
+</head>
+
+<body class="panel-page">
+
+    <a class="volver-admin" href="admin.html">← Volver al panel</a>
+
+    <h1>Gestión de alquileres</h1>
+
+    <section>
+
+        <h2>Registrar alquiler</h2>
+
+        <select id="id_usuario">
+            <option value="">Seleccione un usuario</option>
+        </select>
+
+        <select id="id_cliente">
+            <option value="">Seleccione un cliente</option>
+        </select>
+
+        <select id="id_prenda">
+            <option value="">Seleccione una prenda</option>
+        </select>
+
+        <label>
+            Fecha de inicio
+        </label>
+
+        <input
+            type="datetime-local"
+            id="fecha_inicio"
+        >
+
+        <label>
+            Fecha límite
+        </label>
+
+        <input
+            type="datetime-local"
+            id="fecha_limite"
+        >
+
+        <select id="estado">
+            <option value="ACTIVO">Activo</option>
+            <option value="CERRADO">Cerrado</option>
+            <option value="VENCIDO">Vencido</option>
+        </select>
+
+        <button
+            type="button"
+            onclick="registrarAlquiler()"
+        >
+            Registrar alquiler
+        </button>
+
+        <p id="mensajeAlquiler"></p>
+
+    </section>
+
+    <hr>
+
+    <section>
+
+        <h2>Alquileres registrados</h2>
+
+        <table border="1">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Cliente</th>
+                    <th>Prenda</th>
+                    <th>Fecha de inicio</th>
+                    <th>Fecha límite</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaAlquileres"></tbody>
+
+        </table>
+
+    </section>
+
+    <script src="alquileres.js?v=20260730-2"></script>
+
+</body>
+</html>

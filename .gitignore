@@ -1,0 +1,10 @@
+# Credenciales locales de MySQL
+php/conexion.php
+
+# Archivos locales y temporales
+.env
+.env.*
+*.log
+Thumbs.db
+.DS_Store
+

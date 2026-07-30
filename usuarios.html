@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+    <link rel="stylesheet" href="style.css?v=20260727-3">
+</head>
+<body class="panel-page">
+    <main class="modulo-admin">
+        <a class="volver-admin" href="admin.html">← Volver al panel</a>
+        <h1>👤 Usuarios administrativos</h1>
+        <p>Las contraseñas están protegidas y no se muestran.</p>
+        <p id="mensajeUsuarios">Cargando usuarios...</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Fecha de creación</th>
+                </tr>
+            </thead>
+            <tbody id="tablaUsuarios"></tbody>
+        </table>
+    </main>
+    <script src="usuarios.js"></script>
+</body>
+</html>

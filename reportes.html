@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Reportes</title>
+
+<link rel="stylesheet" href="style.css?v=20260727-3">
+
+</head>
+
+<body class="panel-page">
+
+<a class="volver-admin" href="admin.html">← Volver al panel</a>
+
+<h1>Gestión de Reportes</h1>
+
+<input
+id="tipo"
+placeholder="Tipo de reporte">
+
+<button onclick="registrarReporte()">
+
+Registrar
+
+</button>
+
+<p id="mensaje"></p>
+
+<hr>
+
+<div id="descargas" class="acciones-exportacion">
+    <button
+        type="button"
+        class="boton-excel"
+        onclick="descargarTablaExcel('tablaReportesCompleta', 'reporte_reportes')">
+        Descargar Excel
+    </button>
+    <button
+        type="button"
+        class="boton-pdf"
+        onclick="descargarTablaPdf('tablaReportesCompleta', 'Reporte de reportes')">
+        Descargar PDF
+    </button>
+</div>
+
+<table id="tablaReportesCompleta" border="1">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Tipo</th>
+
+<th>Fecha de generación</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaReportes">
+
+</tbody>
+
+</table>
+
+<script src="exportar-tablas.js?v=20260730-1"></script>
+<script src="reportes.js?v=20260730-1"></script>
+
+</body>
+
+</html>

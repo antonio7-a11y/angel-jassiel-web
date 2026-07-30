@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Pagos</title>
+
+<link rel="stylesheet" href="style.css?v=20260727-3">
+
+</head>
+
+<body class="panel-page">
+
+<a class="volver-admin" href="admin.html">← Volver al panel</a>
+
+<h1>Gestión de Pagos</h1>
+
+<select id="id_alquiler" required>
+
+<option value="">
+
+Seleccione un alquiler
+
+</option>
+
+</select>
+
+<input
+id="monto"
+type="number"
+step="0.01"
+placeholder="Monto">
+
+<select id="metodo">
+
+<option value="EFECTIVO">
+
+EFECTIVO
+
+</option>
+
+<option value="YAPE">
+
+YAPE
+
+</option>
+
+</select>
+
+<input
+id="fecha_pago"
+type="datetime-local">
+
+<button id="btnRegistrarPago" onclick="registrarPago()">
+
+Registrar
+
+</button>
+
+<p id="mensaje"></p>
+
+<hr>
+
+<table border="1">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>ID Alquiler</th>
+
+<th>Cliente</th>
+
+<th>Prenda</th>
+
+<th>Monto</th>
+
+<th>Método</th>
+
+<th>Fecha</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaPagos">
+
+</tbody>
+
+</table>
+
+<script src="pagos.js?v=20260730-3"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de clientes</title>
+
+    <link rel="stylesheet" href="style.css?v=20260727-3">
+</head>
+<body class="panel-page">
+
+    <main class="clientes-container">
+
+        <a class="volver-admin" href="admin.html">← Volver al panel</a>
+
+        <h1>Gestión de clientes</h1>
+
+        <section class="formulario-cliente">
+
+            <h2>Registrar cliente</h2>
+
+            <input
+                type="text"
+                id="dni"
+                placeholder="DNI"
+                maxlength="8"
+            >
+
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Nombre completo"
+            >
+
+            <input
+                type="text"
+                id="direccion"
+                placeholder="Dirección"
+            >
+
+            <input
+                type="text"
+                id="celular"
+                placeholder="Celular"
+                maxlength="9"
+            >
+
+            <button type="button" onclick="registrarCliente()">
+                Registrar cliente
+            </button>
+
+            <p id="mensajeCliente"></p>
+
+        </section>
+
+        <section class="lista-clientes">
+
+            <h2>Clientes registrados</h2>
+
+            <div class="acciones-exportacion">
+                <button
+                    type="button"
+                    class="boton-excel"
+                    onclick="descargarTablaExcel('tablaClientesCompleta', 'reporte_clientes')">
+                    Descargar Excel
+                </button>
+                <button
+                    type="button"
+                    class="boton-pdf"
+                    onclick="descargarTablaPdf('tablaClientesCompleta', 'Reporte de clientes')">
+                    Descargar PDF
+                </button>
+            </div>
+
+            <table id="tablaClientesCompleta">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>DNI</th>
+                        <th>Nombre</th>
+                        <th>Dirección</th>
+                        <th>Celular</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaClientes"></tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="exportar-tablas.js?v=20260730-1"></script>
+    <script src="clientes.js?v=20260730-1"></script>
+
+</body>
+</html>

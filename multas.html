@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Multas</title>
+
+<link rel="stylesheet" href="style.css?v=20260727-3">
+
+</head>
+
+<body class="panel-page">
+
+<a class="volver-admin" href="admin.html">← Volver al panel</a>
+
+<h1>Gestión de Multas</h1>
+
+<select id="id_devolucion">
+
+<option value="">
+
+Seleccione una devolución
+
+</option>
+
+</select>
+
+<input
+id="monto"
+type="number"
+step="0.01"
+placeholder="Monto">
+
+<input
+id="motivo"
+placeholder="Motivo">
+
+<input
+id="fecha_generacion"
+type="datetime-local">
+
+<select id="pagada">
+
+<option value="0">
+
+NO
+
+</option>
+
+<option value="1">
+
+SI
+
+</option>
+
+</select>
+
+<button onclick="registrarMulta()">
+
+Registrar
+
+</button>
+
+<p id="mensaje"></p>
+
+<hr>
+
+<table border="1">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Devolución</th>
+
+<th>Cliente</th>
+
+<th>Prenda</th>
+
+<th>Monto</th>
+
+<th>Motivo</th>
+
+<th>Fecha</th>
+
+<th>Pagada</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaMultas">
+
+</tbody>
+
+</table>
+
+<script src="multas.js?v=20260730-3"></script>
+
+</body>
+
+</html>

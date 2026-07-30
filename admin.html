@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Panel Administrador</title>
+
+    <link rel="stylesheet" href="style.css?v=20260728-1">
+</head>
+
+<body class="admin-page">
+
+    <section class="admin-panel">
+
+        <h1>⚙️ Panel Administrador</h1>
+
+        <p class="admin-bienvenida">
+            Acceso directo a todos los módulos conectados con MySQL.
+        </p>
+
+        <nav class="admin-menu" aria-label="Módulos administrativos">
+            <a href="usuarios.html">👤 Usuarios</a>
+            <a href="clientes.html">👥 Ver clientes</a>
+            <a href="#gestion-prendas">👗 Prendas</a>
+            <a href="alquileres.html">📅 Alquileres</a>
+            <a href="pagos.html">💳 Pagos</a>
+            <a href="comprobantes.html">🧾 Comprobantes</a>
+            <a href="devoluciones.html">↩️ Devoluciones</a>
+            <a href="danos.html">🧵 Daños</a>
+            <a href="multas.html">⚠️ Multas</a>
+            <a href="reportes.html">📊 Generar reportes</a>
+            <a href="reportes.html#descargas">📥 Descargar reportes</a>
+        </nav>
+
+        <a class="admin-volver-sitio" href="index.html">
+            ← Ver página pública
+        </a>
+
+        <button
+            type="button"
+            onclick="cerrarSesion()"
+        >
+            Cerrar sesión
+        </button>
+
+        <div id="gestion-prendas"></div>
+
+        <h2>Agregar prenda</h2>
+
+        <input
+            type="text"
+            id="codigoProducto"
+            placeholder="Código, ejemplo: VES-010"
+            maxlength="15"
+        >
+
+        <input
+            type="text"
+            id="nombreProducto"
+            placeholder="Nombre de la prenda"
+            maxlength="100"
+        >
+
+        <input
+            type="text"
+            id="tallaProducto"
+            placeholder="Talla"
+            maxlength="10"
+        >
+
+        <input
+            type="text"
+            id="colorProducto"
+            placeholder="Color"
+            maxlength="20"
+        >
+
+        <select id="categoriaProducto">
+            <option value="TERNO">
+                Terno
+            </option>
+
+            <option value="VESTIDO">
+                Vestido
+            </option>
+
+            <option value="CALZADO">
+                Calzado
+            </option>
+
+            <option value="JOYA">
+                Joya
+            </option>
+
+            <option value="DECORACION">
+                Decoración
+            </option>
+        </select>
+
+        <input
+            type="number"
+            id="precioProducto"
+            placeholder="Precio de alquiler"
+            min="0"
+            step="0.01"
+        >
+
+        <input
+            type="url"
+            id="imagenProducto"
+            placeholder="URL de la imagen"
+        >
+
+        <div
+            id="vistaPreviaImagen"
+            style="display: none;"
+        >
+            <p>Vista previa:</p>
+
+            <img
+                id="imagenPrevia"
+                src=""
+                alt="Vista previa de la prenda"
+                style="
+                    width: 180px;
+                    max-height: 220px;
+                    object-fit: cover;
+                    border-radius: 10px;
+                "
+            >
+        </div>
+
+        <button
+            type="button"
+            onclick="agregarProducto()"
+        >
+            Guardar prenda
+        </button>
+
+        <p id="mensajeProducto"></p>
+
+        <hr>
+
+        <h2>Prendas registradas</h2>
+
+        <div id="listaProductos">
+            Cargando prendas...
+        </div>
+
+    </section>
+
+    <script src="admin.js?v=20260721-2"></script>
+    <script src="lightbox.js?v=20260728-1"></script>
+
+</body>
+</html>
