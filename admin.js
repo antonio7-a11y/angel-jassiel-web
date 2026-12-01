@@ -8,6 +8,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     mostrarProductos();
 
+    document.querySelector('a[href="#gestion-prendas"]')?.addEventListener("click", () => {
+        document.getElementById("gestion-prendas").open = true;
+    });
+
     const campoImagen =
         document.getElementById("imagenProducto");
 
@@ -189,11 +193,15 @@ async function mostrarProductos() {
 
         if (resultado.prendas.length === 0) {
 
+            actualizarResumenDashboard([]);
+
             contenedor.innerHTML =
                 "<p>No hay prendas registradas.</p>";
 
             return;
         }
+
+        actualizarResumenDashboard(resultado.prendas);
 
         let contenido = `
             <table border="1">
@@ -317,6 +325,49 @@ async function mostrarProductos() {
         contenedor.innerHTML =
             "<p>Error al cargar las prendas desde MySQL.</p>";
     }
+}
+
+function actualizarResumenDashboard(prendas) {
+    const categorias = [
+        { clave: "TERNO", nombre: "Ternos" },
+        { clave: "VESTIDO", nombre: "Vestidos" },
+        { clave: "CALZADO", nombre: "Calzado" },
+        { clave: "JOYA", nombre: "Joyas" },
+        { clave: "DECORACION", nombre: "Decoración" }
+    ];
+
+    const total = prendas.length;
+    const disponibles = prendas.filter(prenda => /disponible|libre/i.test(prenda.estado || "")).length;
+    const alquiladas = prendas.filter(prenda => /alquil|reserv/i.test(prenda.estado || "")).length;
+
+    document.getElementById("totalPrendas").textContent = total;
+    document.getElementById("prendasDisponibles").textContent = disponibles;
+    document.getElementById("prendasAlquiladas").textContent = alquiladas;
+
+    const barras = categorias.map(categoria => {
+        const cantidad = prendas.filter(prenda => (prenda.tipo || "").toUpperCase() === categoria.clave).length;
+        const ancho = total ? Math.round(cantidad / total * 100) : 0;
+
+        return `<div class="barra-categoria"><div><span>${categoria.nombre}</span><b>${cantidad}</b></div><span class="barra-fondo"><i style="width:${ancho}%"></i></span></div>`;
+    }).join("");
+
+    document.getElementById("graficoCategorias").innerHTML = total
+        ? barras
+        : '<p class="grafico-vacio">Aún no hay prendas para mostrar.</p>';
+
+    const otros = Math.max(0, total - disponibles - alquiladas);
+    const pctDisponibles = total ? Math.round(disponibles / total * 100) : 0;
+    const pctAlquiladas = total ? Math.round(alquiladas / total * 100) : 0;
+    const pctOtros = Math.max(0, 100 - pctDisponibles - pctAlquiladas);
+    const donut = document.getElementById("graficoEstados");
+    donut.style.setProperty("--disponibles", `${pctDisponibles}%`);
+    donut.style.setProperty("--alquiladas", `${pctDisponibles + pctAlquiladas}%`);
+    document.getElementById("porcentajeDisponibles").textContent = `${pctDisponibles}%`;
+    document.getElementById("leyendaEstados").innerHTML = `
+        <p><i class="leyenda-punto disponible"></i><span>Disponibles</span><b>${disponibles}</b></p>
+        <p><i class="leyenda-punto alquilada"></i><span>En alquiler</span><b>${alquiladas}</b></p>
+        <p><i class="leyenda-punto otros"></i><span>Otros estados</span><b>${otros}</b></p>
+    `;
 }
 
 function mostrarVistaPrevia() {

@@ -5,7 +5,12 @@ async function iniciarSesion() {
         .trim();
     const password = document.getElementById("password").value;
     const mensajeError = document.getElementById("mensajeError");
-    const botonIngresar = document.getElementById("botonIngresar");
+    const botonIngresar =
+        document.getElementById("botonIngresar") ||
+        document.querySelector(
+            ".login-box button[type='submit'], " +
+            ".login-box button[onclick*='iniciarSesion']"
+        );
 
     mensajeError.textContent = "";
 
@@ -20,8 +25,10 @@ async function iniciarSesion() {
     datos.append("password", password);
 
     try {
-        botonIngresar.disabled = true;
-        botonIngresar.textContent = "Verificando...";
+        if (botonIngresar) {
+            botonIngresar.disabled = true;
+            botonIngresar.textContent = "Verificando...";
+        }
 
         const respuesta = await fetch(
             new URL("php/login.php", window.location.href),
@@ -73,8 +80,10 @@ async function iniciarSesion() {
             error.message ||
             "No se pudo iniciar sesión. Verifica que Apache y MySQL estén activos.";
     } finally {
-        botonIngresar.disabled = false;
-        botonIngresar.textContent = "Ingresar";
+        if (botonIngresar) {
+            botonIngresar.disabled = false;
+            botonIngresar.textContent = "Ingresar";
+        }
     }
 }
 
@@ -85,12 +94,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const formulario =
         document.getElementById("formularioLogin");
 
-    formulario.addEventListener("submit", event => {
-        event.preventDefault();
-        iniciarSesion();
-    });
+    if (formulario) {
+        formulario.addEventListener("submit", event => {
+            event.preventDefault();
+            iniciarSesion();
+        });
+    }
 
-    togglePassword.addEventListener("click", () => {
+    if (togglePassword && password) {
+        togglePassword.addEventListener("click", () => {
         const mostrar = password.type === "password";
 
         password.type = mostrar ? "text" : "password";
@@ -109,5 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ? "Ocultar contraseña"
             : "Mostrar contraseña";
         password.focus();
-    });
+        });
+    }
 });

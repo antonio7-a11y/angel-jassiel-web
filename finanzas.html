@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ingresos y egresos | Angel Jaasiel</title>
+    <link rel="stylesheet" href="style.css?v=20261127-modules3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="admin-page finanzas-page">
+    <main class="finanzas-contenedor">
+        <header class="finanzas-cabecera">
+            <a href="admin.html" class="finanzas-volver">← Panel de administración</a>
+            <span>ANGEL JAASIEL / CONTROL FINANCIERO</span>
+            <h1>Ingresos <em>y egresos</em></h1>
+            <p>Registra y consulta los movimientos de caja de tu negocio.</p>
+        </header>
+        <section class="finanzas-resumen" aria-label="Resumen financiero">
+            <article><span>Ingresos</span><strong id="totalIngresos">S/ 0.00</strong></article>
+            <article><span>Egresos</span><strong id="totalEgresos">S/ 0.00</strong></article>
+            <article><span>Balance</span><strong id="balanceFinanciero">S/ 0.00</strong></article>
+        </section>
+        <section class="finanzas-contenido">
+            <form id="formMovimiento" class="finanzas-formulario">
+                <h2>Nuevo movimiento</h2>
+                <label>Tipo
+                    <select name="tipo" required><option value="INGRESO">Ingreso</option><option value="GASTO">Egreso</option></select>
+                </label>
+                <label>Concepto<input name="concepto" maxlength="120" required placeholder="Ej. Pago de alquiler"></label>
+                <label>Categoría<input name="categoria" maxlength="60" required placeholder="Ej. Alquiler, servicios"></label>
+                <label>Monto (S/)<input name="monto" type="number" min="0.01" step="0.01" required></label>
+                <label>Fecha<input name="fecha" type="date" required></label>
+                <button type="submit">Guardar movimiento</button>
+                <p id="mensajeFinanzas" role="status"></p>
+            </form>
+            <section class="finanzas-listado">
+                <div class="finanzas-listado-titulo"><div><span>MOVIMIENTOS</span><h2>Registro financiero</h2></div><button id="recargarFinanzas" type="button" aria-label="Actualizar movimientos"><i class="fa-solid fa-rotate"></i></button></div>
+                <div class="finanzas-tabla-wrap"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th>Tipo</th><th>Monto</th></tr></thead><tbody id="filasFinanzas"><tr><td colspan="5">Cargando movimientos…</td></tr></tbody></table></div>
+            </section>
+        </section>
+    </main>
+    <script src="finanzas.js?v=20261127-2"></script>
+</body>
+</html>

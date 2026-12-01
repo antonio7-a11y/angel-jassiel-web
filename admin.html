@@ -10,47 +10,59 @@
 
     <title>Panel Administrador</title>
 
-    <link rel="stylesheet" href="style.css?v=20260728-1">
+    <link rel="stylesheet" href="style.css?v=20261127-admin19">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body class="admin-page">
 
     <section class="admin-panel">
 
-        <h1>⚙️ Panel Administrador</h1>
+        <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sticky-heading">
+                <h1>Panel <em>Administrador</em></h1>
+                <p class="admin-bienvenida">Gestión de la boutique.</p>
+            </div>
+            <h2 class="admin-modulos-titulo">Módulos</h2>
+            <nav class="admin-menu" aria-label="Módulos administrativos">
+                <a href="alquileres.html"><span>01</span><b>Alquileres</b><small>Operaciones y contratos</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="#gestion-prendas"><span>02</span><b>Prendas</b><small>Inventario y catálogo</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="clientes.html"><span>03</span><b>Clientes</b><small>Personas y contactos</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="pagos.html"><span>04</span><b>Pagos</b><small>Ingresos y movimientos</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="devoluciones.html"><span>05</span><b>Devoluciones</b><small>Recepción de prendas</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="danos.html"><span>06</span><b>Daños y multas</b><small>Incidencias y cargos</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="comprobantes.html"><span>07</span><b>Comprobantes</b><small>Documentos emitidos</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="usuarios.html"><span>08</span><b>Usuarios</b><small>Accesos del equipo</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="reportes.html"><span>09</span><b>Reportes</b><small>Consultar y descargar</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="finanzas.html"><span>10</span><b>Ingresos y egresos</b><small>Control financiero</small><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </nav>
+            <a class="admin-volver-sitio admin-sidebar-public-link" href="index.html">← Ver página pública</a>
+            <button class="admin-logout" type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+        </aside>
+        <main class="admin-main">
+        <section class="admin-dashboard" aria-label="Resumen del inventario">
+            <div class="admin-metricas">
+                <article class="admin-metrica"><span>Prendas registradas</span><strong id="totalPrendas">—</strong><small>Inventario total</small></article>
+                <article class="admin-metrica"><span>Disponibles</span><strong id="prendasDisponibles">—</strong><small>Listas para alquilar</small></article>
+                <article class="admin-metrica"><span>En alquiler</span><strong id="prendasAlquiladas">—</strong><small>Actualmente ocupadas</small></article>
+                <article class="admin-metrica"><span>Categorías</span><strong id="totalCategorias">5</strong><small>Familias de productos</small></article>
+            </div>
+            <div class="admin-graficos">
+                <article class="admin-grafico admin-grafico-barras">
+                    <div class="admin-grafico-titulo"><div><span>INVENTARIO</span><h2>Prendas por categoría</h2></div><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+                    <div id="graficoCategorias" class="grafico-categorias" aria-live="polite"><p>Cargando datos reales del inventario…</p></div>
+                </article>
+                <article class="admin-grafico admin-grafico-estados">
+                    <div class="admin-grafico-titulo"><div><span>ESTADO</span><h2>Disponibilidad</h2></div><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div>
+                    <div class="grafico-estados-contenido"><div id="graficoEstados" class="grafico-donut" role="img" aria-label="Gráfico de disponibilidad del inventario"><span id="porcentajeDisponibles">—</span></div><div id="leyendaEstados" class="leyenda-estados"></div></div>
+                </article>
+            </div>
+        </section>
 
-        <p class="admin-bienvenida">
-            Acceso directo a todos los módulos conectados con MySQL.
-        </p>
-
-        <nav class="admin-menu" aria-label="Módulos administrativos">
-            <a href="usuarios.html">👤 Usuarios</a>
-            <a href="clientes.html">👥 Ver clientes</a>
-            <a href="#gestion-prendas">👗 Prendas</a>
-            <a href="alquileres.html">📅 Alquileres</a>
-            <a href="pagos.html">💳 Pagos</a>
-            <a href="comprobantes.html">🧾 Comprobantes</a>
-            <a href="devoluciones.html">↩️ Devoluciones</a>
-            <a href="danos.html">🧵 Daños</a>
-            <a href="multas.html">⚠️ Multas</a>
-            <a href="reportes.html">📊 Generar reportes</a>
-            <a href="reportes.html#descargas">📥 Descargar reportes</a>
-        </nav>
-
-        <a class="admin-volver-sitio" href="index.html">
-            ← Ver página pública
-        </a>
-
-        <button
-            type="button"
-            onclick="cerrarSesion()"
-        >
-            Cerrar sesión
-        </button>
-
-        <div id="gestion-prendas"></div>
-
-        <h2>Agregar prenda</h2>
+        <details id="gestion-prendas" class="admin-add-product">
+        <summary><i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar prenda</summary>
+        <div class="admin-add-fields">
 
         <input
             type="text"
@@ -144,17 +156,24 @@
 
         <p id="mensajeProducto"></p>
 
+        </div>
+        </details>
+
         <hr>
 
-        <h2>Prendas registradas</h2>
-
+        <details class="admin-product-list">
+        <summary>Prendas registradas</summary>
         <div id="listaProductos">
             Cargando prendas...
+        </div>
+        </details>
+
+        </main>
         </div>
 
     </section>
 
-    <script src="admin.js?v=20260721-2"></script>
+    <script src="admin.js?v=20261127-admin6"></script>
     <script src="lightbox.js?v=20260728-1"></script>
 
 </body>

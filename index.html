@@ -7,14 +7,17 @@
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     >
+
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#171916">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171916">
 
     <title>
         Angel Jaasiel | Alquiler de Ternos y Vestidos
     </title>
 
-    <link rel="stylesheet" href="style.css?v=20260730-8">
+    <link rel="stylesheet" href="style.css?v=20261127-14">
 
     <!-- Iconos -->
     <link
@@ -137,33 +140,54 @@
 
     </div>
 
-    <div class="hero-content">
+    <div class="hero-layout">
+        <div class="hero-content">
+            <span class="hero-eyebrow">ANGEL JAASIEL · BOUTIQUE &amp; EVENTOS</span>
+            <h1>Elegancia para cada ocasión especial</h1>
+            <p>
+                Alquiler de ternos, vestidos de gala, calzado, accesorios
+                y decoración para celebrar momentos únicos.
+            </p>
+            <a
+                href="#catalogo"
+                class="btn"
+                aria-expanded="false"
+                aria-controls="catalogo"
+            >
+                Ver Catálogo
+            </a>
+        </div>
 
-        <h1>
+        <div class="hero-showcase" aria-label="Colección destacada">
+            <span class="hero-showcase__glow" aria-hidden="true"></span>
+            <span class="hero-showcase__orbit hero-showcase__orbit--one" aria-hidden="true"></span>
+            <span class="hero-showcase__orbit hero-showcase__orbit--two" aria-hidden="true"></span>
 
-            Elegancia para cada ocasión especial
+            <figure class="hero-showcase__card hero-showcase__card--back" aria-hidden="true">
+                <img src="imagenes/catalogo/ternos-principales/terno-azul-marino.jpg" alt="">
+                <figcaption>TERNOS DE GALA</figcaption>
+            </figure>
 
-        </h1>
+            <figure class="hero-showcase__card hero-showcase__card--side" aria-hidden="true">
+                <img src="imagenes/catalogo/vestidos-nuevos/vestido-gala-esmeralda.jpg" alt="">
+                <figcaption>VESTIDOS DE FIESTA</figcaption>
+            </figure>
 
-        <p>
+            <figure class="hero-showcase__card hero-showcase__card--main">
+                <img
+                    src="imagenes/catalogo/vestidos-nuevos/vestido-novia.jpg"
+                    alt="Modelo con vestido de novia de encaje"
+                    fetchpriority="high"
+                >
+                <figcaption>
+                    <span>PIEZA DESTACADA</span>
+                    <strong>Vestido de novia</strong>
+                </figcaption>
+            </figure>
 
-            Alquiler de ternos,
-            vestidos de gala,
-            calzado,
-            accesorios
-            y decoración de eventos.
-
-        </p>
-
-        <a
-            href="#catalogo"
-            class="btn"
-        >
-
-            Ver Catálogo
-
-        </a>
-
+            <span class="hero-showcase__hint" aria-hidden="true">Mueve el cursor para explorar</span>
+            <span class="hero-showcase__index" aria-hidden="true">01 <i></i> 03</span>
+        </div>
     </div>
 
 </section>
@@ -175,13 +199,14 @@
 <section
     id="catalogo"
     class="catalogo"
+    aria-hidden="true"
 >
 
-    <h2>
-
-        Nuestro Catálogo
-
-    </h2>
+    <div class="catalogo-encabezado">
+        <span class="seccion-eyebrow">PIEZAS PARA MOMENTOS ÚNICOS</span>
+        <h2>Encuentra tu próximo look</h2>
+        <p>Una selección cuidada para celebrar cada ocasión con estilo.</p>
+    </div>
 
     <div class="filtros">
 
@@ -1303,8 +1328,10 @@
 
 </div>
 
-    <script src="script.js?v=20260730-12"></script>
+    <script src="script.js?v=20261127-13"></script>
 <script src="lightbox.js?v=20260728-1"></script>
+<script src="rotacion-catalogo.js?v=20261127-1"></script>
+<script src="hero-showcase.js?v=20261127-1"></script>
 
 <a
     href="https://wa.me/939736403"

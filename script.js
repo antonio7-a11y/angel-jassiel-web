@@ -1516,6 +1516,57 @@ function configurarCarruselAutomatico() {
     );
 }
 
+function configurarAccesoCatalogo() {
+
+    const catalogo = document.getElementById("catalogo");
+    const navbar = document.querySelector(".navbar");
+    const enlaces = document.querySelectorAll('a[href="#catalogo"]');
+
+    if (!catalogo || enlaces.length === 0) {
+        return;
+    }
+
+    const mostrarCatalogo = (desplazar = true) => {
+        catalogo.classList.add("is-visible");
+        catalogo.setAttribute("aria-hidden", "false");
+        navbar?.classList.add("catalogo-activo");
+
+        enlaces.forEach(enlace => {
+            enlace.setAttribute("aria-expanded", "true");
+        });
+
+        if (window.location.hash !== "#catalogo") {
+            window.history.pushState(null, "", "#catalogo");
+        }
+
+        if (desplazar) {
+            requestAnimationFrame(() => {
+                catalogo.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        }
+    };
+
+    enlaces.forEach(enlace => {
+        enlace.addEventListener("click", evento => {
+            if (catalogo.classList.contains("is-visible")) {
+                return;
+            }
+
+            evento.preventDefault();
+            mostrarCatalogo();
+        });
+    });
+
+    // La portada siempre inicia sin el catálogo, incluso si quedó un hash guardado.
+    if (window.location.hash === "#catalogo") {
+        window.history.replaceState(
+            null,
+            "",
+            `${window.location.pathname}${window.location.search}`
+        );
+    }
+}
+
 
 /* ===============================
        INICIAR LA PÁGINA
@@ -1526,6 +1577,8 @@ document.addEventListener(
     function() {
 
         configurarCarruselAutomatico();
+
+        configurarAccesoCatalogo();
 
         configurarCatalogoExpandible();
 

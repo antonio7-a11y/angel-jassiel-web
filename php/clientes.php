@@ -5,6 +5,8 @@ session_start();
 header("Content-Type: application/json; charset=utf-8");
 
 require_once "conexion.php";
+require_once "ClientesRepository.php";
+require_once "ClientesService.php";
 
 $accion = $_GET["accion"] ?? $_POST["accion"] ?? "";
 
@@ -28,90 +30,32 @@ if ($accion === "listar") {
     ]);
 
 } elseif ($accion === "registrar") {
-
-    $dni = trim($_POST["dni"] ?? "");
-    $nombre = trim($_POST["nombre"] ?? "");
-    $direccion = trim($_POST["direccion"] ?? "");
-    $celular = trim($_POST["celular"] ?? "");
-
-    if ($dni === "" || $nombre === "") {
-        echo json_encode([
-            "exito" => false,
-            "mensaje" => "El DNI y el nombre son obligatorios."
-        ]);
-        exit;
-    }
-
-    if (!preg_match("/^[0-9]{8}$/", $dni)) {
-        echo json_encode([
-            "exito" => false,
-            "mensaje" => "El DNI debe contener exactamente 8 números."
-        ]);
-        exit;
-    }
-
-    if ($celular !== "" && !preg_match("/^[0-9]{9}$/", $celular)) {
-        echo json_encode([
-            "exito" => false,
-            "mensaje" => "El celular debe contener exactamente 9 números."
-        ]);
-        exit;
-    }
-
-    $sqlVerificar = "SELECT id_cliente
-                     FROM cliente
-                     WHERE dni = ?
-                     LIMIT 1";
-
-    $stmtVerificar = $conn->prepare($sqlVerificar);
-    $stmtVerificar->bind_param("s", $dni);
-    $stmtVerificar->execute();
-
-    $resultadoVerificar = $stmtVerificar->get_result();
-
-    if ($resultadoVerificar->num_rows > 0) {
-        echo json_encode([
-            "exito" => false,
-            "mensaje" => "Ya existe un cliente registrado con ese DNI."
-        ]);
-
-        $stmtVerificar->close();
-        exit;
-    }
-
-    $stmtVerificar->close();
-
-    $sql = "INSERT INTO cliente (
-                dni,
-                nombre,
-                direccion,
-                celular
-            )
-            VALUES (?, ?, ?, ?)";
-
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param(
-        "ssss",
-        $dni,
-        $nombre,
-        $direccion,
-        $celular
-    );
-
-    if ($stmt->execute()) {
+    try {
+        $servicio = new ClientesService(new ClientesRepository($conn));
+        $idCliente = $servicio->registrar($_POST);
         echo json_encode([
             "exito" => true,
             "mensaje" => "Cliente registrado correctamente.",
-            "id_cliente" => $stmt->insert_id
+            "id_cliente" => $idCliente
         ]);
-    } else {
+    } catch (InvalidArgumentException $error) {
+        echo json_encode([
+            "exito" => false,
+            "mensaje" => $error->getMessage()
+        ]);
+    } catch (DomainException $error) {
+        echo json_encode([
+            "exito" => false,
+            "mensaje" => $error->getMessage()
+        ]);
+    } catch (Throwable $error) {
+        error_log("Error en el registro de clientes: " . $error->getMessage());
+        http_response_code(500);
         echo json_encode([
             "exito" => false,
             "mensaje" => "No se pudo registrar el cliente."
         ]);
     }
-
-    $stmt->close();
 
 } else {
 
