@@ -588,12 +588,20 @@ async function cargarProductosAdmin() {
        VERIFICAR ADMIN
 ================================ */
 
-function verificarAdministrador() {
+async function verificarAdministrador() {
+    let esAdmin = false;
 
-    const admin =
-        localStorage.getItem(
-            "adminLogueado"
-        );
+    try {
+        const respuesta = await fetch("php/sesion.php?accion=estado", {
+            credentials: "same-origin",
+            headers: { Accept: "application/json" },
+            cache: "no-store",
+        });
+        const sesion = respuesta.ok ? await respuesta.json() : null;
+        esAdmin = sesion?.autenticado === true;
+    } catch (error) {
+        esAdmin = false;
+    }
 
     const boton =
         document.getElementById(
@@ -619,9 +627,7 @@ function verificarAdministrador() {
         document.getElementById(
             "enlaceAdmin"
         );
-
-    const esAdmin =
-        admin === "true";
+    const accesoAdmin = document.getElementById("enlaceAdminItem");
 
     if (boton) {
 
@@ -660,17 +666,12 @@ function verificarAdministrador() {
     }
 
     if (enlaceAdmin) {
+        enlaceAdmin.href = "admin.html";
+        enlaceAdmin.textContent = "Panel Admin";
+    }
 
-        enlaceAdmin.href =
-            esAdmin
-                ? "admin.html"
-                : "login.html";
-
-        enlaceAdmin.textContent =
-            esAdmin
-                ? "Panel Admin"
-                : "Admin";
-
+    if (accesoAdmin) {
+        accesoAdmin.style.display = esAdmin ? "" : "none";
     }
 
 }
@@ -680,18 +681,16 @@ function verificarAdministrador() {
           CERRAR SESIÓN
 ================================ */
 
-function cerrarSesion() {
-
-    localStorage.removeItem(
-        "adminLogueado"
-    );
-
-    localStorage.removeItem(
-        "nombreUsuario"
-    );
-
-    window.location.reload();
-
+async function cerrarSesion() {
+    try {
+        await fetch("php/sesion.php?accion=cerrar", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { Accept: "application/json" },
+        });
+    } finally {
+        window.location.reload();
+    }
 }
 
 

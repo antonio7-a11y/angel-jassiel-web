@@ -4878,6 +4878,10 @@ footer {
 }
 
 /* Giro manual 360° para las fotos del catálogo. */
+html.verificando-sesion-admin body {
+    visibility: hidden;
+}
+
 .producto-giratorio {
     position: relative;
     isolation: isolate;
@@ -4919,28 +4923,6 @@ footer {
     -webkit-backface-visibility: visible;
     transition: none;
     box-shadow: 0 14px 32px rgba(0, 0, 0, .28);
-}
-
-.producto-giratorio__ayuda {
-    position: absolute;
-    z-index: 1;
-    right: 10px;
-    bottom: 10px;
-    left: 10px;
-    width: fit-content;
-    max-width: calc(100% - 20px);
-    margin-inline: auto;
-    padding: 7px 11px;
-    border: 1px solid rgba(85, 214, 229, .26);
-    border-radius: 999px;
-    background: rgba(17, 9, 31, .84);
-    color: #e8e2f0;
-    font-size: .72rem;
-    font-weight: 650;
-    line-height: 1.2;
-    text-align: center;
-    pointer-events: none;
-    backdrop-filter: blur(8px);
 }
 
 #productos-dinamicos .producto-giratorio,

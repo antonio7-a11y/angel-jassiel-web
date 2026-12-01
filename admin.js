@@ -1,9 +1,3 @@
-if (
-    localStorage.getItem("adminLogueado") !== "true"
-) {
-    window.location.href = "login.html";
-}
-
 document.addEventListener("DOMContentLoaded", () => {
 
     mostrarProductos();
@@ -21,12 +15,16 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 });
 
-function cerrarSesion() {
-
-    localStorage.removeItem("adminLogueado");
-    localStorage.removeItem("nombreUsuario");
-
-    window.location.href = "login.html";
+async function cerrarSesion() {
+    try {
+        await fetch("php/sesion.php?accion=cerrar", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { Accept: "application/json" },
+        });
+    } finally {
+        window.location.href = "index.html";
+    }
 }
 
 async function agregarProducto() {

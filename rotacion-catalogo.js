@@ -22,13 +22,8 @@
             `Visor 360 grados. Arrastra horizontalmente para girar ${imagen.alt || "la prenda"}; usa las flechas izquierda y derecha para girar por pasos.`
         );
 
-        const ayuda = document.createElement("span");
-        ayuda.className = "producto-giratorio__ayuda";
-        ayuda.setAttribute("aria-hidden", "true");
-        ayuda.textContent = "↔ Arrastra para girar 360°";
-
         imagen.parentNode.insertBefore(visor, imagen);
-        visor.append(imagen, ayuda);
+        visor.append(imagen);
 
         let angulo = 0;
         let arrastre = null;

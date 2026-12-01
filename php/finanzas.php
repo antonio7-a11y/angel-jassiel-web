@@ -1,5 +1,6 @@
 <?php
 header("Content-Type: application/json; charset=utf-8");
+require_once __DIR__ . "/requerir_admin.php";
 require_once "conexion.php";
 
 $crearTabla = "CREATE TABLE IF NOT EXISTS movimiento_financiero (

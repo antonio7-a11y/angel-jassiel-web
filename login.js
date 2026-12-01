@@ -62,11 +62,6 @@ async function iniciarSesion() {
         }
 
         if (resultado.exito) {
-            localStorage.setItem("adminLogueado", "true");
-            localStorage.setItem(
-                "nombreUsuario",
-                resultado.nombre
-            );
             window.location.assign("admin.html");
             return;
         }

@@ -2,6 +2,11 @@
 
 header("Content-Type: application/json; charset=utf-8");
 
+$accion = $_GET["accion"] ?? $_POST["accion"] ?? "";
+if ($accion !== "listar") {
+    require_once __DIR__ . "/requerir_admin.php";
+}
+
 require_once "conexion.php";
 
 $columnaImagen = $conn->query(
@@ -24,12 +29,13 @@ if (!$tieneColumnaImagen) {
     );
 }
 
-$accion =
-    $_GET["accion"] ??
-    $_POST["accion"] ??
-    "";
-
 if ($accion === "listar") {
+
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+    $esAdmin = !empty($_SESSION["id_usuario"]);
+    $filtroPublico = $esAdmin ? "" : "WHERE estado = 'DISPONIBLE'";
 
     $sql = "SELECT
                 id_prenda,
@@ -42,6 +48,7 @@ if ($accion === "listar") {
                 precio_alquiler,
                 imagen_url
             FROM prenda
+            $filtroPublico
             ORDER BY id_prenda DESC";
 
     $resultado = $conn->query($sql);

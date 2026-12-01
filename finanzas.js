@@ -1,7 +1,3 @@
-if (localStorage.getItem("adminLogueado") !== "true") {
-    window.location.href = "login.html";
-}
-
 const formatoSoles = new Intl.NumberFormat("es-PE", { style: "currency", currency: "PEN" });
 const formularioFinanzas = document.getElementById("formMovimiento");
 formularioFinanzas.elements.fecha.value = new Date().toLocaleDateString("en-CA");
